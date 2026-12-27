@@ -331,7 +331,7 @@ e.other._pdsz < eval("scene.my._" + materialname + "dun") ? {
 | `Scene.entityByGeomID(id)` | 按 `geomID` 取实体（【官方】README） |
 | `Scene.RemoveEntity(e.other)` | 移除实体（README 例：`onCollide = (e)=>{Scene.RemoveEntity(e.other)}`） |
 | `Scene.MakeModern` | 把旧场景的物理设置升级到现代版本（【官方】README） |
-| `Scene.addBox/Circle/Polygon/Plane/Spring/Hinge/FixJoint/Pen/LaserPen/Thruster/LineEndPoint/Widget/Group/Layer` | 创建对象，见[第 11 节](#11-实体参考) |
+| `Scene.addBox`、`addCircle`、`addPolygon`、`addPlane`、`addSpring`、`addHinge`、`addFixJoint`、`addPen`、`addLaserPen`、`addThruster`、`addLineEndPoint`、`addWidget`、`addGroup`、`addLayer` | 创建对象，见[第 11 节](#11-实体参考) |
 | `Scene.setBodyAttrib { id := ...; vel3 := [...] }` | 设置刚体属性（【语料】796 次） |
 | `Scene.addWater` `Scene.addContact` `Scene.setFilter` `Scene.cloneEntityTo` `Scene.Open` `Scene.SaveAs` | 【二进制】/README |
 
@@ -347,13 +347,13 @@ e.other._pdsz < eval("scene.my._" + materialname + "dun") ? {
 | `App.mousePos` | 鼠标位置 | 【官方】README |
 | `App.AddUndoPoint` | 加撤销点（游戏存档点） | 【官方】README |
 | `App.FreeUpMemory` | 手动释放内存 | 【官方】README |
-| `App.Background.skyColor`、`App.fadeColor/fadeTranslate/fadeRotate` | 背景/渐变效果 | 【官方】`autoexec` |
+| `App.Background.skyColor`、`App.fadeColor`、`App.fadeTranslate`、`App.fadeRotate` | 背景/渐变效果 | 【官方】`autoexec` |
 | `App.GUI`、`App.Grid`、`App.GUI.Forces`、`App.HQPolygons`、`App.borders`、`App.maxUndo` | 设置项 | 【语料】/【二进制】 |
 | `App.waterColor` | 水的颜色 `[r,g,b,a]`（`App -> { waterColor = [...] }` 与 `app.watercolor = ...` 都出现） | 【语料】852 |
 | `GUI.skin.opacity` | 皮肤不透明度（`gui.skin.opacity = 0` 隐藏界面） | 【语料】12 |
 | `Tools.DragTool` | 设置块：`Tools.DragTool -> { drawStrength = false; ... }` | 【语料】77 |
 | `GUI.Scale`、`GUI.touchSlackDistance`、`GUI.touchSlackTime` | 界面缩放/触控 | 【二进制】 |
-| `God.AddCheckbox/AddLabeledButton/AddSlider/AddTexturedButton/AddWebBrowser/SetGodWidgetPosition` | 教程/菜单 UI 绑定 | 【二进制】 |
+| `God.AddCheckbox`、`AddLabeledButton`、`AddSlider`、`AddTexturedButton`、`AddWebBrowser`、`SetGodWidgetPosition` | 教程/菜单 UI 绑定 | 【二进制】 |
 | `Resources.ListFonts`、`Resources.reloadTextures` | 资源 | 【二进制】 |
 | `SPH.radius`、`SPH.unilateral` | 流体参数 | 【语料】/【二进制】 |
 

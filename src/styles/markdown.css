@@ -117,5 +117,15 @@
         overflow-x: auto;
         margin: 1em 0;
     }
+
+    table {
+        @apply w-full;
+        table-layout: auto;
+    }
+
+    th, td {
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
     
 }
