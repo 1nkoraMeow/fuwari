@@ -150,3 +150,15 @@
     }
   }
 }
+
+@font-face {
+    font-family: "Source Han Sans & Saira Hybrid";
+    src: url("/fonts/source-han-sans-saira-hybrid.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    font-family: "Source Han Sans & Saira Hybrid", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
