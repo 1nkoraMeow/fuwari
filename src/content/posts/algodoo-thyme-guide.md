@@ -84,13 +84,11 @@ y = 3;        // 未声明直接赋值 → 就近新建（thyme.cfg 里 ret = 0;
 
 > **直白说**：`:=` 是**第一次定义**，`=` 是**改值**。第 3 行的 `y` 之前没定义过，直接写 `=` 也能跑——Thyme 会就地把它建出来（偷懒少写 `:=` 也行；同作用域里重复 `:=` 会报错，改值请用 `=`）。
 
-| 规则 | 说明 |
-|---|---|
-| 作用域 | 函数/块内 `:=` 是局部变量，离开作用域失效 |
-| 场景全局 | `Scene.my.xxx` 是跨实体、跨帧的全局状态，**随场景存档**（【官方】README："closure Scene.my ... serialized with the scene"）；存档时声明写在场景文件顶部（【语料】） |
-| 只读 | 内置命名空间成员不可赋值（【二进制】`Cannot set read-only variable`） |
-| 扩展命名空间 | `math.max = (a,b)=>{...}` 允许（`thyme.cfg` 自己就这么加） |
-| 重名 | 同作用域重复声明报错（【二进制】`" already declared in this scope`） |
+- **作用域**：函数/块内 `:=` 是局部变量，离开作用域失效
+- **场景全局**：`Scene.my.xxx` 是跨实体、跨帧的全局状态，**随场景存档**（【官方】README："closure Scene.my ... serialized with the scene"）；存档时声明写在场景文件顶部（【语料】）
+- **只读**：内置命名空间成员不可赋值（【二进制】`Cannot set read-only variable`）
+- **扩展命名空间**：`math.max = (a,b)=>{...}` 允许（`thyme.cfg` 自己就这么加）
+- **重名**：同作用域重复声明报错（【二进制】`" already declared in this scope`）
 
 ## 4. 运算符
 
@@ -113,7 +111,7 @@ y = 3;        // 未声明直接赋值 → 就近新建（thyme.cfg 里 ret = 0;
 | — | `->` | 间接：右侧必须是函数（【二进制】`foo -> {bar}`） | |
 
 :::tip
-这张优先级表是按官方示例和语料归纳出的经验值，**拿不准就加括号**，永远不会错。
+这张优先级顺序是按官方示例和语料归纳出的经验值，**拿不准就加括号**，永远不会错。
 :::
 
 **列表逐元素运算**（向量算术）：
@@ -323,17 +321,15 @@ e.other._pdsz < eval("scene.my._" + materialname + "dun") ? {
 
 ### 9.9 `Scene`
 
-| 成员 | 说明 |
-|---|---|
-| `Scene.my` | 场景全局变量命名空间（可任意读写新字段，随场景存档） |
-| `Scene.Camera.zoom` / `Scene.Camera.pan` | 镜头缩放 / 平移（【语料】各 480 次） |
-| `Scene.entityByID(id)` | 按 `entityID` 取实体（【语料】41,143 次；README 例：`(Scene.entityByID(21)).color`） |
-| `Scene.entityByGeomID(id)` | 按 `geomID` 取实体（【官方】README） |
-| `Scene.RemoveEntity(e.other)` | 移除实体（README 例：`onCollide = (e)=>{Scene.RemoveEntity(e.other)}`） |
-| `Scene.MakeModern` | 把旧场景的物理设置升级到现代版本（【官方】README） |
-| `Scene.addBox`、`addCircle`、`addPolygon`、`addPlane`、`addSpring`、`addHinge`、`addFixJoint`、`addPen`、`addLaserPen`、`addThruster`、`addLineEndPoint`、`addWidget`、`addGroup`、`addLayer` | 创建对象，见[第 11 节](#11-实体参考) |
-| `Scene.setBodyAttrib { id := ...; vel3 := [...] }` | 设置刚体属性（【语料】796 次） |
-| `Scene.addWater` `Scene.addContact` `Scene.setFilter` `Scene.cloneEntityTo` `Scene.Open` `Scene.SaveAs` | 【二进制】/README |
+- `Scene.my`：场景全局变量命名空间（可任意读写新字段，随场景存档）
+- `Scene.Camera.zoom` / `Scene.Camera.pan`：镜头缩放 / 平移（【语料】各 480 次）
+- `Scene.entityByID(id)`：按 `entityID` 取实体（【语料】41,143 次；README 例：`(Scene.entityByID(21)).color`）
+- `Scene.entityByGeomID(id)`：按 `geomID` 取实体（【官方】README）
+- `Scene.RemoveEntity(e.other)`：移除实体（README 例：`onCollide = (e)=>{Scene.RemoveEntity(e.other)}`）
+- `Scene.MakeModern`：把旧场景的物理设置升级到现代版本（【官方】README）
+- `Scene.addBox`、`addCircle`、`addPolygon`、`addPlane`、`addSpring`、`addHinge`、`addFixJoint`、`addPen`、`addLaserPen`、`addThruster`、`addLineEndPoint`、`addWidget`、`addGroup`、`addLayer`：创建对象，见[第 11 节](#11-实体参考)
+- `Scene.setBodyAttrib { id := ...; vel3 := [...] }`：设置刚体属性（【语料】796 次）
+- `Scene.addWater` `Scene.addContact` `Scene.setFilter` `Scene.cloneEntityTo` `Scene.Open` `Scene.SaveAs`：【二进制】/README
 
 :::caution[SaveAs 已被禁用]
 `Scene.SaveAs` 出于安全考虑被官方禁用了（README："Disabled Thyme command Scene.SaveAs due to security concerns"），别在脚本里依赖它。
@@ -341,21 +337,19 @@ e.other._pdsz < eval("scene.my._" + materialname + "dun") ? {
 
 ### 9.10 `App` / `GUI` / `God` / `Resources` / `SPH`
 
-| 成员 | 说明 | 来源 |
-|---|---|---|
-| `App.Step` | 单步推进 | 【官方】`autoexec` |
-| `App.mousePos` | 鼠标位置 | 【官方】README |
-| `App.AddUndoPoint` | 加撤销点（游戏存档点） | 【官方】README |
-| `App.FreeUpMemory` | 手动释放内存 | 【官方】README |
-| `App.Background.skyColor`、`App.fadeColor`、`App.fadeTranslate`、`App.fadeRotate` | 背景/渐变效果 | 【官方】`autoexec` |
-| `App.GUI`、`App.Grid`、`App.GUI.Forces`、`App.HQPolygons`、`App.borders`、`App.maxUndo` | 设置项 | 【语料】/【二进制】 |
-| `App.waterColor` | 水的颜色 `[r,g,b,a]`（`App -> { waterColor = [...] }` 与 `app.watercolor = ...` 都出现） | 【语料】852 |
-| `GUI.skin.opacity` | 皮肤不透明度（`gui.skin.opacity = 0` 隐藏界面） | 【语料】12 |
-| `Tools.DragTool` | 设置块：`Tools.DragTool -> { drawStrength = false; ... }` | 【语料】77 |
-| `GUI.Scale`、`GUI.touchSlackDistance`、`GUI.touchSlackTime` | 界面缩放/触控 | 【二进制】 |
-| `God.AddCheckbox`、`AddLabeledButton`、`AddSlider`、`AddTexturedButton`、`AddWebBrowser`、`SetGodWidgetPosition` | 教程/菜单 UI 绑定 | 【二进制】 |
-| `Resources.ListFonts`、`Resources.reloadTextures` | 资源 | 【二进制】 |
-| `SPH.radius`、`SPH.unilateral` | 流体参数 | 【语料】/【二进制】 |
+- `App.Step`：单步推进；来源：【官方】`autoexec`
+- `App.mousePos`：鼠标位置；来源：【官方】README
+- `App.AddUndoPoint`：加撤销点（游戏存档点）；来源：【官方】README
+- `App.FreeUpMemory`：手动释放内存；来源：【官方】README
+- `App.Background.skyColor`、`App.fadeColor`、`App.fadeTranslate`、`App.fadeRotate`：背景/渐变效果；来源：【官方】`autoexec`
+- `App.GUI`、`App.Grid`、`App.GUI.Forces`、`App.HQPolygons`、`App.borders`、`App.maxUndo`：设置项；来源：【语料】/【二进制】
+- `App.waterColor`：水的颜色 `[r,g,b,a]`（`App -> { waterColor = [...] }` 与 `app.watercolor = ...` 都出现）；来源：【语料】852
+- `GUI.skin.opacity`：皮肤不透明度（`gui.skin.opacity = 0` 隐藏界面）；来源：【语料】12
+- `Tools.DragTool`：设置块：`Tools.DragTool -> { drawStrength = false; ... }`；来源：【语料】77
+- `GUI.Scale`、`GUI.touchSlackDistance`、`GUI.touchSlackTime`：界面缩放/触控；来源：【二进制】
+- `God.AddCheckbox`、`AddLabeledButton`、`AddSlider`、`AddTexturedButton`、`AddWebBrowser`、`SetGodWidgetPosition`：教程/菜单 UI 绑定；来源：【二进制】
+- `Resources.ListFonts`、`Resources.reloadTextures`：资源；来源：【二进制】
+- `SPH.radius`、`SPH.unilateral`：流体参数；来源：【语料】/【二进制】
 
 ## 10. 场景文件结构（`scene.phn` 顶层）
 
@@ -368,7 +362,7 @@ e.other._pdsz < eval("scene.my._" + materialname + "dun") ? {
 Scene.my.xxx := ...;        // ① 场景全局变量（存档时写在最前，便于后面引用）
 
 FileInfo -> { title; author; version }        // ② 场景元信息
-Sim -> { ... }                                 // ③ 仿真设置（见下表）
+Sim -> { ... }                                 // ③ 仿真设置（见下）
 Palette -> { ... }                             // ④ 调色板
 App -> { ... }                                 // ⑤ 应用/显示设置
 Scene -> { gravityRotationOffset; textures; sounds }
@@ -385,20 +379,18 @@ Scene.addWidget { widgetID := "ScriptMenu"; ... };  // ⑨ 脚本面板
 
 **`Sim -> { ... }` 里与脚本行为最相关的字段**（来自真实场景）：
 
-| 字段 | 含义 |
-|---|---|
-| `gravitySwitch` / `gravityStrength` / `gravityAngleOffset` | 重力开关 / 强度（默认 9.8）/ 方向偏移 |
-| `airSwitch` / `airFrictionMultiplier` / `airFrictionLinear` / `airFrictionQuadratic` / `airDensity` / `windStrength` / `windAngle` | 空气阻力与风 |
-| `frequency` | 步频（场景里 30 或 60；默认 60） |
-| `timeFactor` | 时间倍率（慢动作/加速） |
-| `legacyMode` | 旧场景物理兼容模式 |
-| `collideCallbacksEveryStep` | **`onCollide` 是否每仿真步调用**（true）还是每帧一次（false） |
-| `scriptUpdatesEveryStep` | **表达式属性是否每仿真步求值**（true）还是每帧一次（false） |
-| `multipleContactEventPerPair` | 同一对几何体每步是否可多次 `onCollide`（true 时事件带冲量信息） |
-| `geomAttraction` | 几何体间引力（吸引）开关 |
-| `cables` | 链条/缆索求解 |
-| `direct_lcp` / `direct_friction` / `directSolveIters` / `solveIter` / `mlcp_tolerance` / `mlcp_maxIter` / `targetPenetration` / `limitAngVel` | 求解器参数（直接法/迭代法） |
-| `positionsLast` / `dsFirst` / `dsLast` / `iterativeContactsToo` 等 | 求解顺序开关 |
+- `gravitySwitch` / `gravityStrength` / `gravityAngleOffset`：重力开关 / 强度（默认 9.8）/ 方向偏移
+- `airSwitch` / `airFrictionMultiplier` / `airFrictionLinear` / `airFrictionQuadratic` / `airDensity` / `windStrength` / `windAngle`：空气阻力与风
+- `frequency`：步频（场景里 30 或 60；默认 60）
+- `timeFactor`：时间倍率（慢动作/加速）
+- `legacyMode`：旧场景物理兼容模式
+- `collideCallbacksEveryStep`：**`onCollide` 是否每仿真步调用**（true）还是每帧一次（false）
+- `scriptUpdatesEveryStep`：**表达式属性是否每仿真步求值**（true）还是每帧一次（false）
+- `multipleContactEventPerPair`：同一对几何体每步是否可多次 `onCollide`（true 时事件带冲量信息）
+- `geomAttraction`：几何体间引力（吸引）开关
+- `cables`：链条/缆索求解
+- `direct_lcp` / `direct_friction` / `directSolveIters` / `solveIter` / `mlcp_tolerance` / `mlcp_maxIter` / `targetPenetration` / `limitAngVel`：求解器参数（直接法/迭代法）
+- `positionsLast` / `dsFirst` / `dsLast` / `iterativeContactsToo` 等：求解顺序开关
 
 :::note[小观察]
 TUW（The Ultimate War）场景里是 `gravitySwitch = false; airSwitch = false; frequency = 30.0`——一个纯脚本驱动的球赛，重力是关掉的。
@@ -410,22 +402,20 @@ TUW（The Ultimate War）场景里是 `gravitySwitch = false; airSwitch = false;
 
 ### 11.1 创建函数与专有字段
 
-| 函数 | 实体 | 专有字段 |
-|---|---|---|
-| `Scene.addBox` | 方框 | `size := [w,h]` |
-| `Scene.addCircle` | 圆 | `radius` |
-| `Scene.addPolygon` | 多边形 | `surfaces := [[x,y],...]`、`polyTrans`、`polyMeshResolution`、`forceVertexDrawing` |
-| `Scene.addPlane` | 无限平面 | — |
-| `Scene.addSpring` | 弹簧 | `constant`、`dampingFactor`、`length`、`lineEndPoint0/1`、`disableCollisions`、`totImp`、`legacyMode`、`allowDirectSolve`、`forceDirectSolve` |
-| `Scene.addHinge` | 铰链 | `geom0/1`、`geom0Pos`/`geom1Pos`、`hingeConstant`、`bendConstant`、`bendTarget`、`bend`、`motor`、`motorSpeed`、`motorTorque`、`ccw`、`autoBrake`、`autoBend`、`impulseLimit`、`distanceLimit`、`totImp3`、`legacyMode`、`allowDirectSolve`、`forceDirectSolve` |
-| `Scene.addFixJoint` | 固定关节 | `geom0/1`、`geom0Pos`/`geom1Pos`（把两个几何体焊死，【语料】252 次） |
-| `Scene.addLaserPen` | 激光笔 | `geom`、`relPoint`、`followGeometry`、`rotation`、`collideWater`、`showLaserBodyAttrib`、`cutter`、`fadeDist`、`maxRays`、`maxCuts`、`velocity`、`legacyMode`、`onLaserHit`（【语料】135 次） |
-| `Scene.addThruster` | 推进器 | `geom`、`relPoint`、`followGeometry`、`rotation`、`force`、`size`（【语料】22 次） |
-| `Scene.addPen` | 画笔/激光笔 | `geom`、`relPoint`、`followGeometry`、`rotation`、`fadeTime`、`size` |
-| `Scene.addLineEndPoint` | 线段端点 | `geom`、`relPoint`、`followGeometry`、`rotation` |
-| `Scene.addWidget` | 脚本面板 | `widgetID := "ScriptMenu"`、`entityIDs := [id,...]`、`title`、`pos`、`size`、`visible`、`minimized`、`snappedParentMin`、`snappedParentMax` |
-| `Scene.addGroup` | 分组 | `name`、`entityIDs` |
-| `Scene.addLayer` | 图层 | `id`、`visible`、`dynamic`、`color` |
+- `Scene.addBox`（方框）：`size := [w,h]`
+- `Scene.addCircle`（圆）：`radius`
+- `Scene.addPolygon`（多边形）：`surfaces := [[x,y],...]`、`polyTrans`、`polyMeshResolution`、`forceVertexDrawing`
+- `Scene.addPlane`（无限平面）：无专有字段
+- `Scene.addSpring`（弹簧）：`constant`、`dampingFactor`、`length`、`lineEndPoint0/1`、`disableCollisions`、`totImp`、`legacyMode`、`allowDirectSolve`、`forceDirectSolve`
+- `Scene.addHinge`（铰链）：`geom0/1`、`geom0Pos`/`geom1Pos`、`hingeConstant`、`bendConstant`、`bendTarget`、`bend`、`motor`、`motorSpeed`、`motorTorque`、`ccw`、`autoBrake`、`autoBend`、`impulseLimit`、`distanceLimit`、`totImp3`、`legacyMode`、`allowDirectSolve`、`forceDirectSolve`
+- `Scene.addFixJoint`（固定关节）：`geom0/1`、`geom0Pos`/`geom1Pos`（把两个几何体焊死，【语料】252 次）
+- `Scene.addLaserPen`（激光笔）：`geom`、`relPoint`、`followGeometry`、`rotation`、`collideWater`、`showLaserBodyAttrib`、`cutter`、`fadeDist`、`maxRays`、`maxCuts`、`velocity`、`legacyMode`、`onLaserHit`（【语料】135 次）
+- `Scene.addThruster`（推进器）：`geom`、`relPoint`、`followGeometry`、`rotation`、`force`、`size`（【语料】22 次）
+- `Scene.addPen`（画笔/激光笔）：`geom`、`relPoint`、`followGeometry`、`rotation`、`fadeTime`、`size`
+- `Scene.addLineEndPoint`（线段端点）：`geom`、`relPoint`、`followGeometry`、`rotation`
+- `Scene.addWidget`（脚本面板）：`widgetID := "ScriptMenu"`、`entityIDs := [id,...]`、`title`、`pos`、`size`、`visible`、`minimized`、`snappedParentMin`、`snappedParentMax`
+- `Scene.addGroup`（分组）：`name`、`entityIDs`
+- `Scene.addLayer`（图层）：`id`、`visible`、`dynamic`、`color`
 
 ```thyme
 // 顶层声明式
@@ -478,14 +468,12 @@ for(10, (i)=>{ scene.addCircle({ pos := [i*0.5, 0]; radius := 0.1; postStep := (
 
 **碰撞与生死**
 
-| 字段 | 说明 |
-|---|---|
-| `collideSet` | **10 位碰撞位掩码（0~1023）**。两个几何体相撞当且仅当 `(a.collideSet & b.collideSet) != 0`（【二进制】`(m_collisionSet->Get() & geom->GetCollideSet()) != 0`）。默认 1；`0` = 不碰任何东西（装饰/文字/面板，语料中 0 出现 27,422 次）；`1023` = 全开；`512` 常给粒子/特效单独一组。下载夹 80 个场景里：`1` 29,051 次、`0` 21,137 次、`31`（=1|2|4|8|16 五组全开）11,022 次、`16` 8,281 次、`512` 7,509 次，另有 `256`/`768`/`784`/`80`/`32`/`33`/`36`/`15`/`17`/`3`/`9`/`64`/`68`/`478`/`502`/`494`/`508`/`511` 等按位组合 |
-| `immortal` | 不灭（不会被 `killer` 或清除规则移除） |
-| `killer` | **接触即销毁对方**（README："killer geometries, that removes anything they touch from the simulation"）；默认 killer planes 就是世界边界 |
-| `timeToLive` | 剩余寿命（`+inf` 永久；**设 0 即销毁**，粒子淡出常用） |
-| `entityID` / `geomID` / `body` | 实体 / 几何体 / 刚体编号（`Scene.entityByID` / `entityByGeomID` 用） |
-| `resources` | 附加资源列表 |
+- `collideSet`：**10 位碰撞位掩码（0~1023）**。两个几何体相撞当且仅当 `(a.collideSet & b.collideSet) != 0`（【二进制】`(m_collisionSet->Get() & geom->GetCollideSet()) != 0`）。默认 1；`0` = 不碰任何东西（装饰/文字/面板，语料中 0 出现 27,422 次）；`1023` = 全开；`512` 常给粒子/特效单独一组。下载夹 80 个场景里：`1` 29,051 次、`0` 21,137 次、`31`（=1|2|4|8|16 五组全开）11,022 次、`16` 8,281 次、`512` 7,509 次，另有 `256`/`768`/`784`/`80`/`32`/`33`/`36`/`15`/`17`/`3`/`9`/`64`/`68`/`478`/`502`/`494`/`508`/`511` 等按位组合
+- `immortal`：不灭（不会被 `killer` 或清除规则移除）
+- `killer`：**接触即销毁对方**（README："killer geometries, that removes anything they touch from the simulation"）；默认 killer planes 就是世界边界
+- `timeToLive`：剩余寿命（`+inf` 永久；**设 0 即销毁**，粒子淡出常用）
+- `entityID` / `geomID` / `body`：实体 / 几何体 / 刚体编号（`Scene.entityByID` / `entityByGeomID` 用）
+- `resources`：附加资源列表
 
 :::tip[collideSet 怎么选组]
 把 `collideSet` 想成 10 个开关位：两个物体**有任意一个共同亮着的位**就会碰撞。想让某组粒子只和同组相撞、不和墙/球纠缠，给它们统一设成 `512` 这类独立的位就行。
@@ -493,17 +481,15 @@ for(10, (i)=>{ scene.addCircle({ pos := [i*0.5, 0]; radius := 0.1; postStep := (
 
 **外观与层级**
 
-| 字段 | 说明 |
-|---|---|
-| `color` | `[r, g, b, a]`，0~1（存档只存 `color`） |
-| `colorHSVA` | `[h, s, v, a]`，h 0~360。**不随场景序列化**（README），脚本设色推荐 `color = math.HSV2RGB([h,s,v]) ++ [a]` |
-| **`zDepth`** | **绘制深度：数值越大画得越靠前（盖在上面）**。用于重叠时的前后关系：语料中与图形重合的文字标签，标签 zDepth 更高的情况 2901 : 846；TUW 场景里玩家名牌的 zDepth 在 273~276（最上层）；编辑器新建实体默认拿递增的 zDepth；菜单命令 `ScrambleZOrder`（"Re-arrange the z order of all entities"）会重排所有实体的 zDepth；渲染侧 `DepthTagEntities` 按深度做批处理。下载夹 80 个场景里 zDepth 取 0~5008 连续递增（编辑器默认逐个 +1），图形中位数 494、带文字实体中位数 257（文字标签不一定更高，重叠时由具体 zDepth 决定） |
-| **`layer`** | 所属图层 id（默认 0）。图层由 `Scene.addLayer { id := 0; visible := true; dynamic := true; color := [...] }` 定义：`visible := false` 隐藏整层；`dynamic` 为动态层。语料里约 98.5% 实体在 layer 0，其它层 id 见过 1~18；下载夹 80 个场景的 107,913 个 `layer` 赋值全部为 0（这批场景不用图层） |
-| `texture` / `textureMatrix` / `textureClamped` | 贴图路径 / 纹理矩阵 / 是否钳制 |
-| `drawBorder` / `opaqueBorders` / `edgeBlur` / `drawCake` / `borderWidth` | 描边、不透明边框、边缘模糊、画「饼」（扇形）、边框宽度 |
-| `protractor` | 是否显示量角器（圆/多边形，存档默认 `protractor := false`；【语料】23,351 次） |
-| `text` / `textFont` / `textFontSize` / `textColor` / `textScale` / `textConstrained` | 实体上的文字（`text` 常写成表达式属性，见[第 13 节](#13-表达式属性)） |
-| `showVelocity` / `showMomentum` / `showForceArrows` / `ruler` | 调试可视化开关 |
+- `color`：`[r, g, b, a]`，0~1（存档只存 `color`）
+- `colorHSVA`：`[h, s, v, a]`，h 0~360。**不随场景序列化**（README），脚本设色推荐 `color = math.HSV2RGB([h,s,v]) ++ [a]`
+- **`zDepth`**：**绘制深度：数值越大画得越靠前（盖在上面）**。用于重叠时的前后关系：语料中与图形重合的文字标签，标签 zDepth 更高的情况 2901 : 846；TUW 场景里玩家名牌的 zDepth 在 273~276（最上层）；编辑器新建实体默认拿递增的 zDepth；菜单命令 `ScrambleZOrder`（"Re-arrange the z order of all entities"）会重排所有实体的 zDepth；渲染侧 `DepthTagEntities` 按深度做批处理。下载夹 80 个场景里 zDepth 取 0~5008 连续递增（编辑器默认逐个 +1），图形中位数 494、带文字实体中位数 257（文字标签不一定更高，重叠时由具体 zDepth 决定）
+- **`layer`**：所属图层 id（默认 0）。图层由 `Scene.addLayer { id := 0; visible := true; dynamic := true; color := [...] }` 定义：`visible := false` 隐藏整层；`dynamic` 为动态层。语料里约 98.5% 实体在 layer 0，其它层 id 见过 1~18；下载夹 80 个场景的 107,913 个 `layer` 赋值全部为 0（这批场景不用图层）
+- `texture` / `textureMatrix` / `textureClamped`：贴图路径 / 纹理矩阵 / 是否钳制
+- `drawBorder` / `opaqueBorders` / `edgeBlur` / `drawCake` / `borderWidth`：描边、不透明边框、边缘模糊、画「饼」（扇形）、边框宽度
+- `protractor`：是否显示量角器（圆/多边形，存档默认 `protractor := false`；【语料】23,351 次）
+- `text` / `textFont` / `textFontSize` / `textColor` / `textScale` / `textConstrained`：实体上的文字（`text` 常写成表达式属性，见[第 13 节](#13-表达式属性)）
+- `showVelocity` / `showMomentum` / `showForceArrows` / `ruler`：调试可视化开关
 
 :::warning[两个 zDepth 别搞混]
 `config.cfg` 里的 `System.zDepth` 是 OpenGL 深度缓冲的位深，和实体的 `zDepth`（绘制前后顺序）**没有关系**。写脚本想让文字盖在物体上，调的是实体字段 `zDepth`。
@@ -511,16 +497,14 @@ for(10, (i)=>{ scene.addCircle({ pos := [i*0.5, 0]; radius := 0.1; postStep := (
 
 ## 12. 事件回调与实际行为
 
-| 回调 | 何时触发 | 事件对象 `e` | 来源 |
-|---|---|---|---|
-| `onSpawn := (e)=>{...}` | 实体被创建时 | — | 【官方】README |
-| `onCollide := (e)=>{...}` | 两个几何体**发生接触**时（见下） | `e.other` `e.this` `e.pos` `e.normal` | 【官方】README |
-| `postStep := (e)=>{...}` | **每个仿真步之后**（每实体每步） | — | 【官方】README；【语料】26,504 次 |
-| `update := (e)=>{...}` | **每帧**（不是每步） | — | 【官方】README（2.1.0） |
-| `onClick := (e)=>{...}` | 用户点击该实体（编辑模式） | `e.clickCount` | 【官方】README；【二进制】`Sending OnClick, e.clickCount = ` |
-| `onKey := (e)=>{...}` | 每次按键 | — | 【官方】README |
-| `onDie := (e)=>{...}` | 实体被销毁（killed）时 | — | 【官方】README |
-| `onHitByLaser := (e)=>{...}` / `onLaserHit` | 被激光击中（**仅仿真运行时**） | `e.hsv`、`e.geom`、`e.laser` | 【官方】README；【语料】`onHitByLaser` 84,911 次 / `onLaserHit` 135 次（`addLaserPen` 的字段名是 `onLaserHit`，`GeomEntity` 注册的是 `onHitByLaser`） |
+- `onSpawn := (e)=>{...}`：实体被创建时；来源：【官方】README
+- `onCollide := (e)=>{...}`：两个几何体**发生接触**时（见下）；事件对象：`e.other` `e.this` `e.pos` `e.normal`；来源：【官方】README
+- `postStep := (e)=>{...}`：**每个仿真步之后**（每实体每步）；来源：【官方】README；【语料】26,504 次
+- `update := (e)=>{...}`：**每帧**（不是每步）；来源：【官方】README（2.1.0）
+- `onClick := (e)=>{...}`：用户点击该实体（编辑模式）；事件对象：`e.clickCount`；来源：【官方】README；【二进制】`Sending OnClick, e.clickCount = `
+- `onKey := (e)=>{...}`：每次按键；来源：【官方】README
+- `onDie := (e)=>{...}`：实体被销毁（killed）时；来源：【官方】README
+- `onHitByLaser := (e)=>{...}` / `onLaserHit`：被激光击中（**仅仿真运行时**）；事件对象：`e.hsv`、`e.geom`、`e.laser`；来源：【官方】README；【语料】`onHitByLaser` 84,911 次 / `onLaserHit` 135 次（`addLaserPen` 的字段名是 `onLaserHit`，`GeomEntity` 注册的是 `onHitByLaser`）
 
 ### 12.1 `onCollide` 的实际行为
 
@@ -598,13 +582,11 @@ motorspeed = { math.sin(sim.time) * 8 };
 
 > **直白说**：`vel = { - pos }` 意思是「速度不写死，每次更新都重新算成 `-pos`」——物体离原点越远就被拉得越用力，像个弹簧。`color = { ... }` 同理：每次取当前实体的位置 `p`，返回 `[p(0), p(1), 1, 1]` 当作颜色。两个 `text = { ... }` 是真实场景用法：每次更新都把 `"剩余球数："` 和 `scene.my.marbles` 拼起来显示，文字跟着变量自动变。最后两段来自 50M 系列场景：`_pzcsxs` 不存数字，每次求值顺手 `scene.addbox` 生成一个带 `_entityid` 标记的小方块，用来做血条、光效这类跟着父实体动的东西（语料 673 次）；`motorspeed = { math.sin(sim.time) * 8 }` 让铰链马达按正弦来回摆（语料 74 次以上）。
 
-| 规则 | 说明 |
-|---|---|
-| 求值频率 | `Sim.scriptUpdatesEveryStep = true`（默认）→ 每仿真步；false → 每帧【官方】 |
-| 作用域 | 块里直接写实体自己的属性名（`pos`、`timetolive`…）即可；`entity` 取所属实体，`owner` 取所属实体作用域【官方】 |
-| 读别人 | `(readable e.other).pos(0)` —— `readable` 用于读取易变属性【官方】 |
-| 常见用法 | `text` 显示动态文本、`color` 动态改色、`angle`/`vel` 做联动、属性块里直接 `scene.addBox` 生成附属实体（血条/光效，语料 673 次） |
-| 注意 | 属性块别写死循环/重计算；会被高频调用（每步或每帧） |
+- **求值频率**：`Sim.scriptUpdatesEveryStep = true`（默认）→ 每仿真步；false → 每帧【官方】
+- **作用域**：块里直接写实体自己的属性名（`pos`、`timetolive`…）即可；`entity` 取所属实体，`owner` 取所属实体作用域【官方】
+- **读别人**：`(readable e.other).pos(0)` —— `readable` 用于读取易变属性【官方】
+- **常见用法**：`text` 显示动态文本、`color` 动态改色、`angle`/`vel` 做联动、属性块里直接 `scene.addBox` 生成附属实体（血条/光效，语料 673 次）
+- **注意**：属性块别写死循环/重计算；会被高频调用（每步或每帧）
 
 :::warning
 表达式属性块是高频求值的：每步（默认 60 次/秒）或每帧都会重算一遍。在里面做重计算、递归，很容易把帧率拖垮。
@@ -662,23 +644,21 @@ Scene.addCircle { entityID := 42; _isball := true; _pdsz := 5 };
 
 下面这些报错原文都来自 `Algodoo.exe` 的字符串表（【二进制】），按「现象 → 原因 → 解决」整理：
 
-| 报错 / 现象 | 原因 | 解决 |
-|---|---|---|
-| 变量得到 `undefined` | 拼写错；`eval` 里名字拼错 | 检查大小写与下划线（真实案例：`flase`） |
-| `Variable "..." already declared in this scope` | 同作用域重复 `:=` | 改用 `=` |
-| `Cannot set read-only variable` / `Cannot re-declare read-only variable` | 给内置成员赋值 | 别改 `math.pi` 之类 |
-| `Function call applied to non-function:` | 把非函数当函数调用 | 检查是否漏了 `:=` 或名字错 |
-| `List index out of bounds` / `Bad index in list:` | `v(i)` 越界 | 先 `string.length(v)` 判断 |
-| `Too few arguments to infix function` | 自定义中缀参数不足 | 按模式传参 |
-| `Multiple definitions of same infix function` / `Multiple matching infix functions found` | 中缀重名/歧义 | 换优先级或去重 |
-| `Newline in string literal` | 普通字符串换行 | 改 `@"..."` |
-| `Stack overflow!` | 递归过深/死循环 | 加终止条件 |
-| `Bad right hand side of assignment` | 赋值右侧非法 | 检查表达式 |
-| `Bad indirection (->)` | `->` 右边不是函数 | 写 `foo -> {bar}` |
-| `Bad variable name: "` | 变量名非法 | 只用字母数字下划线 |
-| `Expected boolean, got` | 该给布尔的地方给了别的 | 用比较表达式 |
-| `Expected vector of length` | 向量长度不对 | 检查 `[x, y]` |
-| `Entity PostStep error:` / `Entity::OnCollide event` | 回调里抛异常 | 看 Console 里的完整报错行 |
+- **变量得到 `undefined`**：拼写错；`eval` 里名字拼错 → 检查大小写与下划线（真实案例：`flase`）
+- `Variable "..." already declared in this scope`：同作用域重复 `:=` → 改用 `=`
+- `Cannot set read-only variable` / `Cannot re-declare read-only variable`：给内置成员赋值 → 别改 `math.pi` 之类
+- `Function call applied to non-function:`：把非函数当函数调用 → 检查是否漏了 `:=` 或名字错
+- `List index out of bounds` / `Bad index in list:`：`v(i)` 越界 → 先 `string.length(v)` 判断
+- `Too few arguments to infix function`：自定义中缀参数不足 → 按模式传参
+- `Multiple definitions of same infix function` / `Multiple matching infix functions found`：中缀重名/歧义 → 换优先级或去重
+- `Newline in string literal`：普通字符串换行 → 改 `@"..."`
+- `Stack overflow!`：递归过深/死循环 → 加终止条件
+- `Bad right hand side of assignment`：赋值右侧非法 → 检查表达式
+- `Bad indirection (->)`：`->` 右边不是函数 → 写 `foo -> {bar}`
+- `Bad variable name: "`：变量名非法 → 只用字母数字下划线
+- `Expected boolean, got`：该给布尔的地方给了别的 → 用比较表达式
+- `Expected vector of length`：向量长度不对 → 检查 `[x, y]`
+- `Entity PostStep error:` / `Entity::OnCollide event`：回调里抛异常 → 看 Console 里的完整报错行
 
 ### `[BAD]` 是怎么来的
 
@@ -690,7 +670,7 @@ Scene.addCircle { entityID := 42; _isball := true; _pdsz := 5 };
 - 类型对不上（拿字符串做算术、把非函数当函数调）；
 - 表达式属性块里引用了不存在的实体或字段。
 
-排查方法：打开 Console（F10），里面会有对应的 `Failed to evaluate:` 或回调报错原文，按上面的速查表对号入座即可。
+排查方法：打开 Console（F10），里面会有对应的 `Failed to evaluate:` 或回调报错原文，按上面的速查列表对号入座即可。
 
 ### 记忆体溢位（OutOfMemory）是怎么来的
 
@@ -724,13 +704,11 @@ Scene.addCircle { entityID := 42; _isball := true; _pdsz := 5 };
 
 ## 17. 数据来源
 
-| 来源 | 内容 |
-|---|---|
-| `thyme.cfg`（官方） | 语言定义、`for`/`if`/`inclusive_range`/`math.max/min/sum/vec` |
-| `autoexec.cfg`（官方） | `print`/`exit` 别名、按键绑定、`clamp`/`lerp`、`App.fade*` 示例 |
-| `README.txt`（官方更新日志） | 回调列表、`onCollide` 事件成员、`Sim.*` 开关、`readable`/`owner`/`entity`、`geval`、表达式属性例子、`System.*`、`Scene.*` 新命令、二进制字面量等 |
-| `Algodoo.exe` 字符串/RTTI | 报错原文、`collideSet` 按位与判断、`multipleContactEventPerPair` 说明、`e.clickCount`、`ScrambleZOrder`、`DepthTagEntities`、`impulseN/impulseT` |
-| 308 个旧 `.phz` + 80 个下载夹场景（共 388 个，约 4.3 亿字符） | 字段/事件/内置成员使用频次、`zDepth` 与文字标签关系、`collideSet` 取值 0~1023、`layer` 分布、表达式属性实例；下载夹 80 个 50M 系列场景补充了 `addFixJoint`/`addLaserPen`/`addThruster`、`e.geom`/`e.laser`/`e.dt`、`protractor`、`area`、`set.insert`、`Rand.uniform*`、`App.waterColor`、`Sim` 开关分布、属性块里 `scene.addBox` 等，均已并入前文对应章节 |
+- `thyme.cfg`（官方）：语言定义、`for`/`if`/`inclusive_range`/`math.max/min/sum/vec`
+- `autoexec.cfg`（官方）：`print`/`exit` 别名、按键绑定、`clamp`/`lerp`、`App.fade*` 示例
+- `README.txt`（官方更新日志）：回调列表、`onCollide` 事件成员、`Sim.*` 开关、`readable`/`owner`/`entity`、`geval`、表达式属性例子、`System.*`、`Scene.*` 新命令、二进制字面量等
+- `Algodoo.exe` 字符串/RTTI：报错原文、`collideSet` 按位与判断、`multipleContactEventPerPair` 说明、`e.clickCount`、`ScrambleZOrder`、`DepthTagEntities`、`impulseN/impulseT`
+- 308 个旧 `.phz` + 80 个下载夹场景（共 388 个，约 4.3 亿字符）：字段/事件/内置成员使用频次、`zDepth` 与文字标签关系、`collideSet` 取值 0~1023、`layer` 分布、表达式属性实例；下载夹 80 个 50M 系列场景补充了 `addFixJoint`/`addLaserPen`/`addThruster`、`e.geom`/`e.laser`/`e.dt`、`protractor`、`area`、`set.insert`、`Rand.uniform*`、`App.waterColor`、`Sim` 开关分布、属性块里 `scene.addBox` 等，均已并入前文对应章节
 
 > 标注为「推断」的条目（如个别字段含义）请以 Algodoo 内实测为准。统计口径提示：存档里实体默认带一批空回调（`onSpawn/onClick/onKey/onDie/postStep/update/onHitByLaser := (e)=>{}`）与 `colorHSVA`/`color`/`area`/`geomID`/`body` 等字段，频次统计包含这些序列化默认值；下载夹 80 个场景另有 2 组重复文件（`50M55标准淘汰赛 (1).phz`、`快速抽球 (1).phz` 各与原件相同），统计未去重。
 
